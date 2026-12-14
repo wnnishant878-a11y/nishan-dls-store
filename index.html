@@ -1,0 +1,191 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nishan DLS Store</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d18;color:#fff;font-family:Arial,sans-serif}
+header{background:#101a2c;padding:20px 16px;border-bottom:1px solid #244b85}
+.logo{font-size:24px;font-weight:900;color:#48a5ff}
+.tagline{color:#a9bed8;font-size:12px;margin-top:6px}
+nav{display:flex;gap:18px;overflow-x:auto;padding:16px;background:#0c1423}
+nav a{color:white;text-decoration:none;font-size:13px;white-space:nowrap}
+.hero{padding:38px 20px;background:linear-gradient(135deg,#102b50,#080d18)}
+.hero h1{font-size:32px;margin:0 0 12px}
+.hero h1 span{color:#42a5ff}
+.hero p{color:#b9cce4;line-height:1.6;font-size:14px}
+.search{width:100%;padding:15px;border-radius:10px;border:1px solid #347bd0;background:#101d31;color:white;font-size:15px;margin-top:15px}
+section{padding:22px 16px}
+h2{font-size:21px;border-left:4px solid #2998ff;padding-left:12px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+.filters button{background:#15243a;color:#d9eaff;border:1px solid #29466b;padding:9px 13px;border-radius:20px}
+.filters button.active{background:#1679dc;color:white}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{background:#111e31;border:1px solid #243d60;border-radius:12px;padding:12px;text-align:center}
+.player-art{height:125px;border-radius:9px;background:linear-gradient(145deg,#174e87,#101827);display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:bold;color:#8bc8ff}
+.card h3{font-size:15px;margin:12px 0 5px}
+.card p{font-size:12px;color:#a9bed8;margin:5px}
+.rating{color:#54b0ff;font-size:18px;font-weight:bold}
+.details{background:#172b46;color:white;border:0;border-radius:7px;padding:9px 12px;margin-top:9px;width:100%}
+.team{background:#111e31;border:1px solid #263e60;border-radius:10px;padding:17px;text-align:center}
+.team strong{color:#63b5ff}
+.empty{color:#aabbd0;text-align:center;padding:25px;grid-column:1/-1}
+footer{text-align:center;padding:25px;background:#101a2c;color:#9db2cc;font-size:12px;line-height:1.8}
+.modal{display:none;position:fixed;inset:0;background:#000d;z-index:5;align-items:center;justify-content:center;padding:18px}
+.modal-content{background:#13233a;border:1px solid #3989db;border-radius:14px;padding:22px;width:100%;max-width:400px}
+.modal-content h2{border:0;padding:0}
+.close{float:right;background:#263b57;color:white;border:0;padding:8px 12px;border-radius:7px}
+.stat{display:flex;justify-content:space-between;padding:10px;border-bottom:1px solid #30435e}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,1fr)}.hero{padding:65px 8%}section{padding:30px 8%}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">NISHAN DLS STORE ⚽</div>
+  <div class="tagline">YOUR DREAM LEAGUE SOCCER PLAYER DATABASE</div>
+</header>
+
+<nav>
+  <a href="#home">HOME</a>
+  <a href="#teams">TEAMS</a>
+  <a href="#players">PLAYERS</a>
+  <a href="#collections">COLLECTIONS</a>
+  <a href="#about">ABOUT</a>
+</nav>
+
+<div class="hero" id="home">
+  <h1>WELCOME TO <span>NISHAN DLS STORE</span></h1>
+  <p>Explore football clubs, discover player cards, check ratings and browse your favourite Dream League Soccer collections.</p>
+  <input class="search" id="search" placeholder="🔍 Search players or teams..." oninput="renderPlayers()">
+</div>
+
+<section id="teams">
+  <h2>FOOTBALL TEAMS</h2>
+  <p style="color:#a9bed8;font-size:13px">Explore available clubs and their players.</p>
+  <div class="grid">
+    <div class="team"><strong>ARSENAL</strong><p>Club Collection</p></div>
+    <div class="team"><strong>MANCHESTER CITY</strong><p>Club Collection</p></div>
+    <div class="team"><strong>MANCHESTER UNITED</strong><p>Club Collection</p></div>
+    <div class="team"><strong>REAL MADRID</strong><p>Club Collection</p></div>
+  </div>
+</section>
+
+<section id="players">
+  <h2>PLAYER DATABASE</h2>
+  <div class="filters">
+    <button class="active" onclick="setFilter('All',this)">All</button>
+    <button onclick="setFilter('Arsenal',this)">Arsenal</button>
+    <button onclick="setFilter('Manchester City',this)">Man City</button>
+    <button onclick="setFilter('Manchester United',this)">Man United</button>
+    <button onclick="setFilter('Real Madrid',this)">Real Madrid</button>
+  </div>
+  <div class="grid" id="playerGrid"></div>
+</section>
+
+<section id="collections">
+  <h2>SPECIAL COLLECTIONS</h2>
+  <div class="grid">
+    <div class="team"><strong>CLASSIC PLAYERS</strong><p>Legendary football cards</p></div>
+    <div class="team"><strong>DREAM STARS</strong><p>Special player collection</p></div>
+    <div class="team"><strong>TEAM OF 26</strong><p>Special team collection</p></div>
+    <div class="team"><strong>SPECIAL CARDS</strong><p>Explore card collections</p></div>
+  </div>
+</section>
+
+<section id="about">
+  <h2>ABOUT US</h2>
+  <p style="color:#b9cce4;line-height:1.7">
+    Nishan DLS Store is a fan-made Dream League Soccer player database project.
+    Explore teams, player information, cards and ratings in one place.
+  </p>
+  <p style="color:#64b6ff"><strong>Created by Nishan DLS Official</strong></p>
+</section>
+
+<footer>
+  © 2026 Nishan DLS Store<br>
+  Fan-made, unofficial database. Not affiliated with First Touch Games.
+</footer>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal-content">
+    <button class="close" onclick="closeModal()">CLOSE ✕</button>
+    <div id="profile"></div>
+  </div>
+</div>
+
+<script>
+const players = [
+ {name:"Erling Haaland",team:"Manchester City",position:"CF"},
+ {name:"Phil Foden",team:"Manchester City",position:"AM"},
+ {name:"Bukayo Saka",team:"Arsenal",position:"RW"},
+ {name:"Declan Rice",team:"Arsenal",position:"DM"},
+ {name:"Bruno Fernandes",team:"Manchester United",position:"AM"},
+ {name:"Kobbie Mainoo",team:"Manchester United",position:"CM"},
+ {name:"Jude Bellingham",team:"Real Madrid",position:"CM"},
+ {name:"Vinícius Júnior",team:"Real Madrid",position:"LW"}
+];
+let currentFilter="All";
+
+function renderPlayers(){
+ const query=document.getElementById("search").value.toLowerCase();
+ const list=players.filter(p=>
+ (currentFilter==="All"||p.team===currentFilter)&&
+ (p.name.toLowerCase().includes(query)||p.team.toLowerCase().includes(query))
+ );
+ const grid=document.getElementById("playerGrid");
+ grid.innerHTML="";
+ if(!list.length){
+ grid.innerHTML='<div class="empty">No players found.</div>';
+ return;
+ }
+ list.forEach(p=>{
+ const card=document.createElement("div");
+ card.className="card";
+ const art=document.createElement("div");
+ art.className="player-art";
+ art.textContent=p.name.split(" ").map(x=>x[0]).join("").slice(0,2);
+ const name=document.createElement("h3");
+ name.textContent=p.name;
+ const team=document.createElement("p");
+ team.textContent=p.team;
+ const pos=document.createElement("p");
+ pos.textContent=p.position+" · OVR not added";
+ const btn=document.createElement("button");
+ btn.className="details";
+ btn.textContent="VIEW PROFILE";
+ btn.onclick=()=>showProfile(p);
+ card.append(art,name,team,pos,btn);
+ grid.append(card);
+ });
+}
+function setFilter(team,button){
+ currentFilter=team;
+ document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+ renderPlayers();
+}
+function showProfile(p){
+ document.getElementById("profile").innerHTML="";
+ const title=document.createElement("h2");
+ title.textContent=p.name;
+ const team=document.createElement("p");
+ team.textContent=p.team;
+ const position=document.createElement("p");
+ position.textContent="Position: "+p.position;
+ const note=document.createElement("p");
+ note.textContent="Player rating and attributes will be added after verification from the DLS card.";
+ document.getElementById("profile").append(title,team,position,note);
+ document.getElementById("modal").style.display="flex";
+}
+function closeModal(){
+ document.getElementById("modal").style.display="none";
+}
+renderPlayers();
+</script>
+</body>
+  </html>
+  
