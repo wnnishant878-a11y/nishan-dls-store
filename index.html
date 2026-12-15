@@ -4,188 +4,219 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nishan DLS Store</title>
+<meta name="theme-color" content="#080d18">
+<title>Nishan DLS Store | Player Database</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080d18;color:#fff;font-family:Arial,sans-serif}
-header{background:#101a2c;padding:20px 16px;border-bottom:1px solid #244b85}
-.logo{font-size:24px;font-weight:900;color:#48a5ff}
-.tagline{color:#a9bed8;font-size:12px;margin-top:6px}
-nav{display:flex;gap:18px;overflow-x:auto;padding:16px;background:#0c1423}
-nav a{color:white;text-decoration:none;font-size:13px;white-space:nowrap}
-.hero{padding:38px 20px;background:linear-gradient(135deg,#102b50,#080d18)}
-.hero h1{font-size:32px;margin:0 0 12px}
+body{margin:0;background:#080d18;color:#f4f7ff;font-family:Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+header{background:#101a2c;padding:20px 16px;border-bottom:1px solid #263955}
+.logo{font-size:27px;font-weight:900;color:#42a5ff}
+.tagline{color:#a9bed8;font-size:13px;margin-top:9px}
+nav{display:flex;gap:22px;overflow-x:auto;padding:17px 20px;background:#0c1424;white-space:nowrap}
+nav a{font-weight:bold}
+nav a:hover{color:#42a5ff}
+.hero{padding:45px 22px;background:linear-gradient(120deg,#102b4d,#080d18)}
+.hero h1{font-size:36px;margin:0 0 15px}
 .hero h1 span{color:#42a5ff}
-.hero p{color:#b9cce4;line-height:1.6;font-size:14px}
-.search{width:100%;padding:15px;border-radius:10px;border:1px solid #347bd0;background:#101d31;color:white;font-size:15px;margin-top:15px}
-section{padding:22px 16px}
-h2{font-size:21px;border-left:4px solid #2998ff;padding-left:12px}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
-.filters button{background:#15243a;color:#d9eaff;border:1px solid #29466b;padding:9px 13px;border-radius:20px}
-.filters button.active{background:#1679dc;color:white}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.card{background:#111e31;border:1px solid #243d60;border-radius:12px;padding:12px;text-align:center}
-.player-art{height:125px;border-radius:9px;background:linear-gradient(145deg,#174e87,#101827);display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:bold;color:#8bc8ff}
-.card h3{font-size:15px;margin:12px 0 5px}
-.card p{font-size:12px;color:#a9bed8;margin:5px}
-.rating{color:#54b0ff;font-size:18px;font-weight:bold}
-.details{background:#172b46;color:white;border:0;border-radius:7px;padding:9px 12px;margin-top:9px;width:100%}
-.team{background:#111e31;border:1px solid #263e60;border-radius:10px;padding:17px;text-align:center}
-.team strong{color:#63b5ff}
-.empty{color:#aabbd0;text-align:center;padding:25px;grid-column:1/-1}
-footer{text-align:center;padding:25px;background:#101a2c;color:#9db2cc;font-size:12px;line-height:1.8}
-.modal{display:none;position:fixed;inset:0;background:#000d;z-index:5;align-items:center;justify-content:center;padding:18px}
-.modal-content{background:#13233a;border:1px solid #3989db;border-radius:14px;padding:22px;width:100%;max-width:400px}
-.modal-content h2{border:0;padding:0}
-.close{float:right;background:#263b57;color:white;border:0;padding:8px 12px;border-radius:7px}
-.stat{display:flex;justify-content:space-between;padding:10px;border-bottom:1px solid #30435e}
-@media(min-width:650px){.grid{grid-template-columns:repeat(4,1fr)}.hero{padding:65px 8%}section{padding:30px 8%}}
+.hero p{color:#b9cce4;line-height:1.7;font-size:16px}
+.container{max-width:1100px;margin:auto;padding:25px 16px}
+.section-title{border-left:6px solid #42a5ff;padding-left:15px;font-size:25px;margin:35px 0 12px}
+.muted{color:#a9bed8;line-height:1.6}
+input,select{width:100%;padding:15px;background:#111e31;color:white;border:1px solid #416b9d;border-radius:12px;font-size:16px;margin:10px 0}
+.filters{display:grid;grid-template-columns:2fr 1fr;gap:10px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{background:#111e31;border:1px solid #293f5c;border-radius:15px;padding:18px;text-align:center}
+.card h3{color:#58adff;margin:8px 0}
+.card p{color:#b9cce4}
+button{background:#1879d0;color:white;border:0;padding:11px 16px;border-radius:9px;font-weight:bold;cursor:pointer}
+button:hover{background:#329aff}
+.player-card{background:linear-gradient(145deg,#173b68,#101629);border:1px solid #4d9bdf;border-radius:13px;padding:16px;text-align:center}
+.player-card .position{color:#a9bed8;font-size:12px}
+.player-card .rating{font-size:32px;font-weight:bold;color:#55b2ff}
+.player-card h3{margin:8px 0}
+.player-card p{font-size:13px;color:#c3d5e9}
+.small{font-size:12px;color:#a9bed8}
+.profile{background:#101e32;border:1px solid #416b9d;border-radius:15px;padding:20px;margin-top:20px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:15px}
+.stat{background:#172b45;padding:13px;border-radius:9px}
+.stat strong{color:#59b0ff;float:right}
+footer{text-align:center;padding:30px;background:#101a2c;color:#a9bed8;margin-top:40px}
+.hidden{display:none}
+@media(min-width:700px){
+.grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.hero{padding:65px 7%}
+.hero h1{font-size:48px}
+.stats{grid-template-columns:repeat(3,1fr)}
+}
 </style>
 </head>
 <body>
 
 <header>
-  <div class="logo">NISHAN DLS STORE ⚽</div>
-  <div class="tagline">YOUR DREAM LEAGUE SOCCER PLAYER DATABASE</div>
+<div class="logo">NISHAN DLS STORE ⚽</div>
+<div class="tagline">YOUR DREAM LEAGUE SOCCER PLAYER DATABASE</div>
 </header>
 
 <nav>
-  <a href="#home">HOME</a>
-  <a href="#teams">TEAMS</a>
-  <a href="#players">PLAYERS</a>
-  <a href="#collections">COLLECTIONS</a>
-  <a href="#about">ABOUT</a>
+<a href="#home">HOME</a>
+<a href="#teams">TEAMS</a>
+<a href="#players">PLAYERS</a>
+<a href="#collections">COLLECTIONS</a>
+<a href="#about">ABOUT</a>
 </nav>
 
-<div class="hero" id="home">
-  <h1>WELCOME TO <span>NISHAN DLS STORE</span></h1>
-  <p>Explore football clubs, discover player cards, check ratings and browse your favourite Dream League Soccer collections.</p>
-  <input class="search" id="search" placeholder="🔍 Search players or teams..." oninput="renderPlayers()">
-</div>
+<section class="hero" id="home">
+<h1>WELCOME TO<br><span>NISHAN DLS STORE</span></h1>
+<p>Explore football clubs, discover all-time football players, check DLS ratings and browse your favourite player collections.</p>
+<input id="mainSearch" placeholder="🔎 Search players or teams..." oninput="searchFromHome()">
+<button onclick="goPlayers()">EXPLORE PLAYERS</button>
+</section>
+
+<main class="container">
 
 <section id="teams">
-  <h2>FOOTBALL TEAMS</h2>
-  <p style="color:#a9bed8;font-size:13px">Explore available clubs and their players.</p>
-  <div class="grid">
-    <div class="team"><strong>ARSENAL</strong><p>Club Collection</p></div>
-    <div class="team"><strong>MANCHESTER CITY</strong><p>Club Collection</p></div>
-    <div class="team"><strong>MANCHESTER UNITED</strong><p>Club Collection</p></div>
-    <div class="team"><strong>REAL MADRID</strong><p>Club Collection</p></div>
-  </div>
+<h2 class="section-title">FOOTBALL TEAMS</h2>
+<p class="muted">Explore football clubs and their players.</p>
+<div class="grid" id="teamGrid"></div>
 </section>
 
 <section id="players">
-  <h2>PLAYER DATABASE</h2>
-  <div class="filters">
-    <button class="active" onclick="setFilter('All',this)">All</button>
-    <button onclick="setFilter('Arsenal',this)">Arsenal</button>
-    <button onclick="setFilter('Manchester City',this)">Man City</button>
-    <button onclick="setFilter('Manchester United',this)">Man United</button>
-    <button onclick="setFilter('Real Madrid',this)">Real Madrid</button>
-  </div>
-  <div class="grid" id="playerGrid"></div>
+<h2 class="section-title">ALL-TIME PLAYER DATABASE</h2>
+<p class="muted">Search and explore legendary and modern football players.</p>
+
+<div class="filters">
+<input id="playerSearch" placeholder="🔎 Search player..." oninput="renderPlayers()">
+<select id="positionFilter" onchange="renderPlayers()">
+<option value="All">All Positions</option>
+<option>GK</option>
+<option>DEF</option>
+<option>MID</option>
+<option>FWD</option>
+</select>
+</div>
+
+<div class="grid" id="playerGrid"></div>
+<div id="profileArea"></div>
 </section>
 
 <section id="collections">
-  <h2>SPECIAL COLLECTIONS</h2>
-  <div class="grid">
-    <div class="team"><strong>CLASSIC PLAYERS</strong><p>Legendary football cards</p></div>
-    <div class="team"><strong>DREAM STARS</strong><p>Special player collection</p></div>
-    <div class="team"><strong>TEAM OF 26</strong><p>Special team collection</p></div>
-    <div class="team"><strong>SPECIAL CARDS</strong><p>Explore card collections</p></div>
-  </div>
+<h2 class="section-title">PLAYER COLLECTIONS</h2>
+<div class="grid">
+<div class="card"><h3>🏆 CLASSIC PLAYERS</h3><p>Explore legendary football players.</p></div>
+<div class="card"><h3>⭐ SPECIAL PLAYERS</h3><p>Discover special player collections.</p></div>
+<div class="card"><h3>⚽ MODERN PLAYERS</h3><p>Explore modern football stars.</p></div>
+<div class="card"><h3>🌍 NATIONALITY</h3><p>Discover players from different countries.</p></div>
+</div>
 </section>
 
 <section id="about">
-  <h2>ABOUT US</h2>
-  <p style="color:#b9cce4;line-height:1.7">
-    Nishan DLS Store is a fan-made Dream League Soccer player database project.
-    Explore teams, player information, cards and ratings in one place.
-  </p>
-  <p style="color:#64b6ff"><strong>Created by Nishan DLS Official</strong></p>
+<h2 class="section-title">ABOUT NISHAN DLS STORE</h2>
+<p class="muted">
+Welcome to Nishan DLS Store! This website is created for football and Dream League Soccer fans. Explore player profiles, football teams, player ratings, statistics and collections.
+</p>
+<p><strong>Created by Nishan DLS Official</strong></p>
+<a href="https://youtube.com/@nishantdlsofficial-n2" target="_blank">
+<button>SUBSCRIBE ON YOUTUBE</button>
+</a>
 </section>
 
+</main>
+
 <footer>
-  © 2026 Nishan DLS Store<br>
-  Fan-made, unofficial database. Not affiliated with First Touch Games.
+<strong>NISHAN DLS STORE ⚽</strong>
+<p>Football • Players • Teams • DLS Database</p>
+<p>© 2026 Nishan DLS Store. All rights reserved.</p>
 </footer>
 
-<div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
-  <div class="modal-content">
-    <button class="close" onclick="closeModal()">CLOSE ✕</button>
-    <div id="profile"></div>
-  </div>
-</div>
-
 <script>
-const players = [
- {name:"Erling Haaland",team:"Manchester City",position:"CF"},
- {name:"Phil Foden",team:"Manchester City",position:"AM"},
- {name:"Bukayo Saka",team:"Arsenal",position:"RW"},
- {name:"Declan Rice",team:"Arsenal",position:"DM"},
- {name:"Bruno Fernandes",team:"Manchester United",position:"AM"},
- {name:"Kobbie Mainoo",team:"Manchester United",position:"CM"},
- {name:"Jude Bellingham",team:"Real Madrid",position:"CM"},
- {name:"Vinícius Júnior",team:"Real Madrid",position:"LW"}
+// DEMO DATA: Add more verified players and stats here.
+const teams=[
+"Arsenal","Manchester City","Manchester United",
+"Liverpool","Chelsea","Real Madrid","Barcelona",
+"Bayern Munich","Paris Saint-Germain","Juventus"
 ];
-let currentFilter="All";
+
+const players=[
+{name:"Erling Haaland",club:"Manchester City",country:"Norway",position:"FWD",rating:86,speed:90,shooting:93,passing:70,control:84,defending:45,strength:90},
+{name:"Kevin De Bruyne",club:"Manchester City",country:"Belgium",position:"MID",rating:86,speed:75,shooting:86,passing:93,control:88,defending:65,strength:78},
+{name:"Bukayo Saka",club:"Arsenal",country:"England",position:"FWD",rating:85,speed:88,shooting:82,passing:83,control:87,defending:55,strength:70},
+{name:"William Saliba",club:"Arsenal",country:"France",position:"DEF",rating:84,speed:82,shooting:45,passing:75,control:77,defending:88,strength:86},
+{name:"Bruno Fernandes",club:"Manchester United",country:"Portugal",position:"MID",rating:85,speed:75,shooting:84,passing:90,control:85,defending:65,strength:72},
+{name:"Mohamed Salah",club:"Liverpool",country:"Egypt",position:"FWD",rating:86,speed:90,shooting:88,passing:82,control:90,defending:45,strength:75},
+{name:"Virgil van Dijk",club:"Liverpool",country:"Netherlands",position:"DEF",rating:85,speed:78,shooting:60,passing:78,control:76,defending:91,strength:90},
+{name:"Kylian Mbappe",club:"Real Madrid",country:"France",position:"FWD",rating:86,speed:96,shooting:90,passing:82,control:92,defending:35,strength:78},
+{name:"Jude Bellingham",club:"Real Madrid",country:"England",position:"MID",rating:86,speed:82,shooting:82,passing:85,control:88,defending:78,strength:85},
+{name:"Lamine Yamal",club:"Barcelona",country:"Spain",position:"FWD",rating:85,speed:91,shooting:80,passing:85,control:93,defending:40,strength:65}
+];
+
+const teamGrid=document.getElementById("teamGrid");
+const playerGrid=document.getElementById("playerGrid");
+const profileArea=document.getElementById("profileArea");
+
+function renderTeams(){
+teamGrid.innerHTML=teams.map(t=>`
+<div class="card">
+<h3>${t.toUpperCase()}</h3>
+<p>Club Collection</p>
+<button onclick="filterTeam('${t}')">VIEW PLAYERS</button>
+</div>`).join("");
+}
 
 function renderPlayers(){
- const query=document.getElementById("search").value.toLowerCase();
- const list=players.filter(p=>
- (currentFilter==="All"||p.team===currentFilter)&&
- (p.name.toLowerCase().includes(query)||p.team.toLowerCase().includes(query))
- );
- const grid=document.getElementById("playerGrid");
- grid.innerHTML="";
- if(!list.length){
- grid.innerHTML='<div class="empty">No players found.</div>';
- return;
- }
- list.forEach(p=>{
- const card=document.createElement("div");
- card.className="card";
- const art=document.createElement("div");
- art.className="player-art";
- art.textContent=p.name.split(" ").map(x=>x[0]).join("").slice(0,2);
- const name=document.createElement("h3");
- name.textContent=p.name;
- const team=document.createElement("p");
- team.textContent=p.team;
- const pos=document.createElement("p");
- pos.textContent=p.position+" · OVR not added";
- const btn=document.createElement("button");
- btn.className="details";
- btn.textContent="VIEW PROFILE";
- btn.onclick=()=>showProfile(p);
- card.append(art,name,team,pos,btn);
- grid.append(card);
- });
+const q=document.getElementById("playerSearch").value.toLowerCase();
+const pos=document.getElementById("positionFilter").value;
+const selected=players.filter(p=>
+(p.name.toLowerCase().includes(q)||p.club.toLowerCase().includes(q)||p.country.toLowerCase().includes(q))
+&&(pos==="All"||p.position===pos)
+);
+playerGrid.innerHTML=selected.map(p=>`
+<div class="player-card">
+<div class="position">${p.position} • ${p.country}</div>
+<div class="rating">${p.rating}</div>
+<h3>${p.name}</h3>
+<p>${p.club}</p>
+<button onclick="showProfile('${p.name.replace(/'/g,"\\'")}')">VIEW PROFILE</button>
+</div>`).join("")||"<p>No players found.</p>";
 }
-function setFilter(team,button){
- currentFilter=team;
- document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));
- button.classList.add("active");
- renderPlayers();
+
+function showProfile(name){
+const p=players.find(x=>x.name===name);
+if(!p)return;
+profileArea.innerHTML=`
+<div class="profile">
+<button onclick="profileArea.innerHTML=''">✕ CLOSE</button>
+<h2>${p.name}</h2>
+<p class="muted">${p.club} • ${p.country} • ${p.position}</p>
+<h1 style="color:#55b2ff">${p.rating} OVR</h1>
+<h3>PLAYER STATISTICS</h3>
+<div class="stats">
+${["speed","shooting","passing","control","defending","strength"].map(s=>`
+<div class="stat">${s.toUpperCase()} <strong>${p[s]}</strong></div>`).join("")}
+</div>
+<p class="small">Sample database values. Verify official DLS ratings before publishing.</p>
+</div>`;
+profileArea.scrollIntoView({behavior:"smooth"});
 }
-function showProfile(p){
- document.getElementById("profile").innerHTML="";
- const title=document.createElement("h2");
- title.textContent=p.name;
- const team=document.createElement("p");
- team.textContent=p.team;
- const position=document.createElement("p");
- position.textContent="Position: "+p.position;
- const note=document.createElement("p");
- note.textContent="Player rating and attributes will be added after verification from the DLS card.";
- document.getElementById("profile").append(title,team,position,note);
- document.getElementById("modal").style.display="flex";
+
+function filterTeam(team){
+document.getElementById("playerSearch").value=team;
+document.getElementById("positionFilter").value="All";
+renderPlayers();
+goPlayers();
 }
-function closeModal(){
- document.getElementById("modal").style.display="none";
+
+function searchFromHome(){
+document.getElementById("playerSearch").value=document.getElementById("mainSearch").value;
+renderPlayers();
 }
+
+function goPlayers(){
+document.getElementById("players").scrollIntoView({behavior:"smooth"});
+}
+
+renderTeams();
 renderPlayers();
 </script>
 </body>
-  </html>
-  
+</html>
