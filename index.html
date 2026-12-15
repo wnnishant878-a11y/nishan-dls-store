@@ -5,603 +5,591 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#07111f">
 <title>Nishan DLS Store</title>
-
 <style>
-:root {
-  --bg:#060b14;
-  --panel:#0d1726;
-  --panel2:#111f32;
-  --line:#20344e;
-  --blue:#19a7ff;
-  --cyan:#00e5ff;
-  --text:#f3f7ff;
-  --muted:#91a4bd;
-  --green:#21d99b;
-  --red:#ff5572;
+:root{
+--bg:#060b14;--panel:#0d1726;--panel2:#111f32;
+--line:#20344e;--blue:#19a7ff;--cyan:#00e5ff;
+--text:#f3f8ff;--muted:#91a5bd;
 }
-*{box-sizing:border-box}
-body{
-  margin:0;background:var(--bg);color:var(--text);
-  font-family:Arial,Helvetica,sans-serif;
-}
-header{
-  position:sticky;top:0;z-index:20;
-  background:#081321ed;backdrop-filter:blur(15px);
-  border-bottom:1px solid var(--line);
-  padding:14px 5%;
-}
-.top{
-  display:flex;align-items:center;justify-content:space-between;
-  gap:15px;flex-wrap:wrap;
-}
-.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px}
-.logo{
-  width:42px;height:42px;border-radius:12px;
-  display:grid;place-items:center;
-  background:linear-gradient(135deg,#087aff,#00e5ff);
-  color:#00101c;font-size:25px;font-weight:1000;
-  box-shadow:0 0 20px #00aaff66;
-}
-nav{display:flex;gap:7px;flex-wrap:wrap}
-nav button,.btn{
-  border:1px solid var(--line);background:var(--panel2);
-  color:var(--text);padding:10px 13px;border-radius:9px;
-  cursor:pointer;font-weight:700;
-}
-nav button:hover,.btn:hover{border-color:var(--blue);color:var(--cyan)}
-button.primary{background:var(--blue);color:#00101c;border:0}
-main{max-width:1200px;margin:auto;padding:24px 5% 60px}
-.hero{
-  padding:35px 25px;border:1px solid #17649b;
-  border-radius:20px;
-  background:radial-gradient(circle at 85% 20%,#07538c77,transparent 40%),
-  linear-gradient(135deg,#101f34,#07111f);
-  margin-bottom:25px;
-}
-.hero h1{font-size:clamp(28px,5vw,48px);margin:0 0 10px}
-.hero h1 span{color:var(--cyan)}
-.hero p{color:var(--muted);line-height:1.6}
-.section{display:none}
-.section.active{display:block}
-.heading{
-  display:flex;justify-content:space-between;align-items:center;
-  gap:10px;flex-wrap:wrap;margin:20px 0;
-}
-.heading h2{margin:0}
-.muted{color:var(--muted)}
-.controls{
-  display:flex;gap:10px;flex-wrap:wrap;margin:15px 0;
-}
-input,select,textarea{
-  background:#081321;color:white;border:1px solid var(--line);
-  border-radius:9px;padding:12px;min-width:0;
-}
-input,select{flex:1}
-textarea{width:100%;min-height:85px}
-.grid{
-  display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));
-  gap:15px;
-}
-.card{
-  background:var(--panel);border:1px solid var(--line);
-  border-radius:15px;overflow:hidden;transition:.2s;
-}
-.card:hover{transform:translateY(-3px);border-color:var(--blue)}
-.card-image{
-  height:145px;background:linear-gradient(135deg,#102c48,#07111f);
-  display:grid;place-items:center;overflow:hidden;
-}
-.card-image img{width:100%;height:100%;object-fit:contain}
-.card-body{padding:13px}
-.card h3{margin:0 0 7px;font-size:17px}
-.card p{font-size:13px;color:var(--muted);margin:5px 0}
-.rating{
-  display:inline-block;background:#063d62;color:var(--cyan);
-  padding:5px 9px;border-radius:7px;font-weight:900;
-}
-.card-actions{display:flex;gap:7px;margin-top:12px}
-.card-actions button{flex:1;font-size:12px}
-.stat-grid{
-  display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px;
-}
-.stat{
-  background:#081321;padding:9px;border-radius:8px;text-align:center;
-}
-.stat b{display:block;color:var(--cyan);font-size:18px}
-.stat small{color:var(--muted);font-size:10px}
-.panel{
-  background:var(--panel);border:1px solid var(--line);
-  padding:18px;border-radius:14px;margin:15px 0;
-}
-.form-grid{
-  display:grid;grid-template-columns:repeat(2,1fr);gap:10px;
-}
-.form-grid label{font-size:12px;color:var(--muted)}
-.form-grid input,.form-grid select{width:100%;margin-top:5px}
-.full{grid-column:1/-1}
-.modal{
-  display:none;position:fixed;inset:0;background:#000c;
-  z-index:50;align-items:center;justify-content:center;padding:15px;
-}
-.modal.show{display:flex}
-.modal-content{
-  width:min(650px,100%);max-height:90vh;overflow:auto;
-  background:var(--panel);border:1px solid var(--blue);
-  border-radius:17px;padding:20px;
-}
-.close{float:right;background:#26384e;color:white;border:0;padding:8px 12px;border-radius:8px}
-footer{
-  border-top:1px solid var(--line);padding:25px 5%;
-  text-align:center;color:var(--muted);font-size:13px;
-}
-.empty{padding:30px;text-align:center;color:var(--muted)}
-@media(max-width:600px){
-  header{padding:12px}
-  main{padding:18px 12px 40px}
-  nav{width:100%}
-  nav button{flex:1;padding:9px 6px;font-size:11px}
-  .form-grid{grid-template-columns:1fr}
-  .full{grid-column:auto}
-  .stat-grid{grid-template-columns:repeat(4,1fr)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+button,input,select{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+.container{width:min(1200px,94%);margin:auto}
+header{background:#091321;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.topbar{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:900}
+.brand-logo{width:43px;height:43px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,#087bff,#00d9ff);font-size:25px}
+.brand span{color:var(--cyan)}
+nav{display:flex;gap:6px;flex-wrap:wrap;padding-bottom:12px}
+.nav-btn{background:transparent;color:var(--muted);border:1px solid transparent;padding:10px 13px;border-radius:9px;font-size:13px;font-weight:700}
+.nav-btn:hover,.nav-btn.active{color:var(--cyan);background:#10243a;border-color:#17466a}
+.menu-toggle{display:none;background:var(--panel);color:white;border:1px solid var(--line);padding:9px 13px;border-radius:9px}
+main{min-height:75vh;padding:25px 0 50px}
+.page{display:none}
+.page.active{display:block}
+.section-title{font-size:25px;font-weight:900;margin-bottom:18px}
+.section-subtitle{color:var(--muted);font-size:13px;margin:-10px 0 20px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.primary-btn{border:0;color:white;font-weight:800;padding:11px 17px;border-radius:9px;background:linear-gradient(135deg,#087bff,#00bfff)}
+.secondary-btn{border:1px solid var(--line);color:var(--text);background:var(--panel2);padding:10px 15px;border-radius:9px}
+input,select{width:100%;background:#081321;border:1px solid var(--line);color:white;border-radius:9px;padding:12px;outline:none}
+input:focus,select:focus{border-color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px}
+footer{border-top:1px solid var(--line);padding:25px 0;text-align:center;color:var(--muted);font-size:13px}
+@media(max-width:760px){
+.menu-toggle{display:block}
+nav{display:none;width:100%;flex-direction:column;align-items:stretch}
+nav.open{display:flex}
+.nav-btn{text-align:left;width:100%}
+.section-title{font-size:21px}
 }
 </style>
 </head>
-
 <body>
 
 <header>
-  <div class="top">
-    <div class="brand">
-      <div class="logo">N</div>
-      <div>NISHAN <span style="color:var(--cyan)">DLS STORE</span></div>
-    </div>
-    <nav>
-      <button onclick="showPage('home')">Home</button>
-      <button onclick="showPage('players')">Players</button>
-      <button onclick="showPage('teams')">Teams</button>
-      <button onclick="showPage('collections')">Collections</button>
-      <button onclick="showPage('compare')">Compare</button>
-      <button onclick="showPage('admin')">Admin</button>
-    </nav>
-  </div>
-</header>
-
-<main>
-
-<section id="home" class="section active">
-  <div class="hero">
-    <h1>WELCOME TO <span>NISHAN DLS STORE</span></h1>
-    <p>Your DLS player database. Explore players, ratings, teams,
-    collections and compare player stats in one place.</p>
-    <button class="btn primary" onclick="showPage('players')">Explore Players →</button>
-  </div>
-
-  <div class="grid">
-    <div class="panel">
-      <h2 id="totalPlayers">0</h2>
-      <p class="muted">Total Players</p>
-    </div>
-    <div class="panel">
-      <h2 id="totalTeams">0</h2>
-      <p class="muted">Teams</p>
-    </div>
-    <div class="panel">
-      <h2 id="totalCollections">0</h2>
-      <p class="muted">Collections</p>
-    </div>
-  </div>
-
-  <div class="heading"><h2>Featured Players</h2></div>
-  <div id="featuredGrid" class="grid"></div>
-</section>
-
-<section id="players" class="section">
-  <div class="heading">
-    <h2>All Players</h2>
-    <span class="muted" id="playerCount"></span>
-  </div>
-  <div class="controls">
-    <input id="searchPlayer" placeholder="Search player name..." oninput="renderPlayers()">
-    <select id="filterPosition" onchange="renderPlayers()">
-      <option value="">All Positions</option>
-      <option>GK</option><option>CB</option><option>LB</option>
-      <option>RB</option><option>DM</option><option>CM</option>
-      <option>AM</option><option>LW</option><option>RW</option>
-      <option>CF</option><option>SS</option>
-    </select>
-    <select id="filterCollection" onchange="renderPlayers()">
-      <option value="">All Collections</option>
-      <option>All-Time Players</option>
-      <option>Classic Players</option>
-      <option>Champion Players</option>
-      <option>Dream Stars</option>
-      <option>Team of 26</option>
-      <option>Special Players</option>
-    </select>
-  </div>
-  <div id="playersGrid" class="grid"></div>
-</section>
-
-<section id="teams" class="section">
-  <div class="heading"><h2>Teams & Clubs</h2></div>
-  <div class="grid" id="teamsGrid"></div>
-</section>
-
-<section id="collections" class="section">
-  <div class="heading"><h2>Player Collections</h2></div>
-  <div class="grid" id="collectionsGrid"></div>
-</section>
-
-<section id="compare" class="section">
-  <div class="heading"><h2>Compare Players</h2></div>
-  <div class="panel">
-    <p class="muted">Select two players to compare their ratings and stats.</p>
-    <div class="controls">
-      <select id="compareOne"></select>
-      <select id="compareTwo"></select>
-      <button class="btn primary" onclick="comparePlayers()">Compare</button>
-    </div>
-    <div id="compareResult"></div>
-  </div>
-</section>
-
-<section id="admin" class="section">
-  <div class="heading">
-    <h2>Admin Panel</h2>
-    <span class="muted">Local demo mode</span>
-  </div>
-  <div class="panel">
-    <h3>Add / Edit Player</h3>
-    <form id="playerForm" onsubmit="savePlayer(event)">
-      <input type="hidden" id="editId">
-      <div class="form-grid">
-        <label>Player Name<input id="pName" required placeholder="Player name"></label>
-        <label>Overall Rating<input id="pRating" type="number" min="1" max="99" required></label>
-        <label>Position<input id="pPosition" required placeholder="e.g. CM"></label>
-        <label>Club<input id="pClub" placeholder="Club name"></label>
-        <label>Nationality<input id="pNation" placeholder="Country"></label>
-        <label>Card Year<input id="pYear" placeholder="DLS 27"></label>
-        <label>Speed<input id="pSPE" type="number" min="1" max="99" value="80"></label>
-        <label>Acceleration<input id="pACC" type="number" min="1" max="99" value="80"></label>
-        <label>Stamina<input id="pSTA" type="number" min="1" max="99" value="80"></label>
-        <label>Strength<input id="pSTR" type="number" min="1" max="99" value="80"></label>
-        <label>Control<input id="pCON" type="number" min="1" max="99" value="80"></label>
-        <label>Passing<input id="pPAS" type="number" min="1" max="99" value="80"></label>
-        <label>Shooting<input id="pSHO" type="number" min="1" max="99" value="80"></label>
-        <label>Tackling<input id="pTAC" type="number" min="1" max="99" value="80"></label>
-        <label>Goalkeeping Handling<input id="pGKH" type="number" min="1" max="99" value="50"></label>
-        <label>Goalkeeping Reactions<input id="pGKR" type="number" min="1" max="99" value="50"></label>
-        <label>Collection
-          <select id="pCollection">
-            <option>All-Time Players</option>
-            <option>Classic Players</option>
-            <option>Champion Players</option>
-            <option>Dream Stars</option>
-            <option>Team of 26</option>
-            <option>Special Players</option>
-          </select>
-        </label>
-        <label>Face Image URL<input id="pFace" placeholder="https://..."></label>
-        <label class="full">DLS Card Image URL<input id="pCard" placeholder="https://..."></label>
-      </div>
-      <br>
-      <button class="btn primary" type="submit">Save Player</button>
-      <button class="btn" type="button" onclick="resetForm()">Clear Form</button>
-    </form>
-  </div>
-
-  <div class="panel">
-    <h3>Manage Database</h3>
-    <div class="controls">
-      <button class="btn" onclick="exportData()">Export Backup</button>
-      <label class="btn">Import Backup<input type="file" accept=".json" hidden onchange="importData(event)"></label>
-      <button class="btn" onclick="restoreDemo()">Restore Demo Data</button>
-    </div>
-    <p class="muted">Changes are saved in this browser only. Export backups regularly.</p>
-  </div>
-  <div class="heading"><h3>Manage Players</h3></div>
-  <div id="adminGrid" class="grid"></div>
-</section>
-
-</main>
-
-<div id="playerModal" class="modal" onclick="if(event.target===this)closeModal()">
-  <div class="modal-content">
-    <button class="close" onclick="closeModal()">Close ✕</button>
-    <div id="modalBody"></div>
-  </div>
+<div class="container">
+<div class="topbar">
+<a class="brand" href="#" onclick="showPage('home');return false">
+<div class="brand-logo">N</div>
+<div>NISHAN <span>DLS STORE</span></div>
+</a>
+<button class="menu-toggle" onclick="toggleMenu()">☰ MENU</button>
 </div>
 
-<footer>
-  <strong>NISHAN DLS STORE</strong>
-  <p>DLS Gameplay • Player Ratings • Tips & Updates</p>
-  <a href="https://youtube.com/@nishantdlsofficial-n2"
-     target="_blank" style="color:var(--cyan)">Visit Nishan DLS Official YouTube</a>
-  <p>Unofficial fan-made DLS database. Not affiliated with First Touch Games.</p>
-</footer>
+<nav id="mainNav">
+<button class="nav-btn active" onclick="showPage('home')">HOME</button>
+<button class="nav-btn" onclick="showPage('players')">PLAYERS</button>
+<button class="nav-btn" onclick="showPage('teams')">TEAMS</button>
+<button class="nav-btn" onclick="showPage('nations')">NATIONS</button>
+<button class="nav-btn" onclick="showPage('collections')">COLLECTIONS</button>
+<button class="nav-btn" onclick="showPage('compare')">COMPARE</button>
+<button class="nav-btn" onclick="showPage('admin')">ADMIN PANEL</button>
+</nav>
+</div>
+</header>
 
-<script>
-const STORAGE_KEY = "nishanDlsStoreV1";
+<main class="container"><section class="page active" id="home">
+<div class="panel" style="padding:35px;background:linear-gradient(120deg,#102b49,#07111f)">
+<p style="color:var(--cyan);font-weight:bold">WELCOME TO</p>
+<h1 style="font-size:clamp(30px,6vw,52px);margin:12px 0">NISHAN DLS STORE</h1>
+<p style="color:var(--muted);max-width:600px;line-height:1.7">
+Your DLS player database. Explore players, ratings, teams, nations and special collections.
+</p>
+<div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">
+<button class="primary-btn" onclick="showPage('players')">EXPLORE PLAYERS</button>
+<button class="secondary-btn" onclick="showPage('collections')">VIEW COLLECTIONS</button>
+</div>
+</div>
 
-const DEMO_PLAYERS = [
- {
-  id:1,name:"Example Striker",rating:85,position:"CF",
-  club:"Manchester City",nation:"Norway",year:"DLS 27",
-  SPE:88,ACC:87,STA:82,STR:85,CON:86,PAS:78,SHO:90,TAC:40,
-  GKH:20,GKR:20,collection:"All-Time Players",face:"",card:""
- },
- {
-  id:2,name:"Example Midfielder",rating:84,position:"CM",
-  club:"Real Madrid",nation:"England",year:"DLS 27",
-  SPE:82,ACC:83,STA:88,STR:80,CON:87,PAS:89,SHO:81,TAC:78,
-  GKH:20,GKR:20,collection:"Dream Stars",face:"",card:""
- },
- {
-  id:3,name:"Example Defender",rating:82,position:"CB",
-  club:"Liverpool",nation:"Netherlands",year:"DLS 27",
-  SPE:78,ACC:76,STA:82,STR:90,CON:79,PAS:75,SHO:45,TAC:88,
-  GKH:20,GKR:20,collection:"All-Time Players",face:"",card:""
- },
- {
-  id:4,name:"Example Goalkeeper",rating:85,position:"GK",
-  club:"Bayern Munich",nation:"Germany",year:"DLS 27",
-  SPE:60,ACC:58,STA:65,STR:80,CON:70,PAS:75,SHO:20,TAC:20,
-  GKH:88,GKR:90,collection:"Special Players",face:"",card:""
- }
+<h2 class="section-title" style="margin-top:28px">STORE OVERVIEW</h2>
+<div class="grid">
+<div class="panel"><p class="section-subtitle">TOTAL PLAYERS</p><h2 id="homePlayers">0</h2></div>
+<div class="panel"><p class="section-subtitle">TEAMS</p><h2 id="homeTeams">0</h2></div>
+<div class="panel"><p class="section-subtitle">NATIONS</p><h2 id="homeNations">0</h2></div>
+<div class="panel"><p class="section-subtitle">COLLECTIONS</p><h2 id="homeCollections">0</h2></div>
+</div>
+
+<h2 class="section-title" style="margin-top:28px">FEATURED PLAYERS</h2>
+<div class="grid" id="featuredPlayers"></div>
+</section>
+
+<section class="page" id="players">
+<h2 class="section-title">ALL PLAYERS</h2>
+<p class="section-subtitle">Search and explore the player database.</p>
+<div class="panel" style="margin-bottom:18px">
+<div class="grid">
+<input id="playerSearch" placeholder="Search player..." oninput="renderPlayers()">
+<select id="positionFilter" onchange="renderPlayers()">
+<option value="">All Positions</option>
+<option>GK</option><option>DEF</option><option>MID</option><option>FWD</option>
+</select>
+<select id="ratingFilter" onchange="renderPlayers()">
+<option value="">All Ratings</option>
+<option value="80">80+</option><option value="85">85+</option><option value="90">90+</option>
+</select>
+</div>
+</div>
+<div class="grid" id="playersGrid"></div>
+</section>
+
+<section class="page" id="teams">
+<h2 class="section-title">TEAMS & CLUBS</h2>
+<p class="section-subtitle">Explore teams in the store database.</p>
+<div class="grid" id="teamsGrid"></div>
+</section>
+
+<section class="page" id="nations">
+<h2 class="section-title">NATIONS</h2>
+<p class="section-subtitle">Browse players by nationality.</p>
+<div class="grid" id="nationsGrid"></div>
+</section>
+
+<section class="page" id="collections">
+<h2 class="section-title">PLAYER COLLECTIONS</h2>
+<p class="section-subtitle">Explore different player categories.</p>
+<div class="grid" id="collectionsGrid"></div>
+</section>
+
+<section class="page" id="compare">
+<h2 class="section-title">PLAYER COMPARISON</h2>
+<div class="panel">
+<div class="grid">
+<div>
+<label>First Player</label>
+<select id="compareOne"></select>
+</div>
+<div>
+<label>Second Player</label>
+<select id="compareTwo"></select>
+</div>
+</div>
+<button class="primary-btn" style="margin-top:15px" onclick="comparePlayers()">COMPARE PLAYERS</button>
+<div id="compareResult" style="margin-top:20px"></div>
+</div>
+</section>
+
+<section class="page" id="admin">
+<h2 class="section-title">ADMIN PANEL</h2>
+<p class="section-subtitle">Manage the players stored in this browser.</p>
+<div class="panel">
+<h3 id="formHeading">Add New Player</h3>
+<form id="playerForm" onsubmit="savePlayer(event)">
+<input type="hidden" id="editId">
+<div class="grid" style="margin-top:15px">
+<input id="pName" placeholder="Player name" required>
+<input id="pRating" type="number" min="1" max="99" placeholder="Overall rating" required>
+<select id="pPosition" required>
+<option value="">Select position</option>
+<option>GK</option><option>DEF</option><option>MID</option><option>FWD</option>
+</select>
+<input id="pClub" placeholder="Club">
+<input id="pNation" placeholder="Nationality">
+<input id="pCard" placeholder="Card image URL">
+<input id="pFace" placeholder="Player face image URL">
+<input id="pCollection" placeholder="Collection name">
+</div>
+<h3 style="margin:22px 0 12px">Player Stats</h3>
+<div class="grid" id="statsInputs"></div>
+<button class="primary-btn" style="margin-top:18px" type="submit">SAVE PLAYER</button>
+<button class="secondary-btn" style="margin-top:18px" type="button" onclick="resetForm()">CLEAR FORM</button>
+</form>
+</div>
+
+<h2 class="section-title" style="margin-top:28px">MANAGE PLAYERS</h2>
+<div id="adminPlayers"></div>
+<div class="panel" style="margin-top:20px">
+<h3>Backup & Restore</h3>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:15px">
+<button class="secondary-btn" onclick="exportData()">EXPORT BACKUP</button>
+<button class="secondary-btn" onclick="document.getElementById('importFile').click()">IMPORT BACKUP</button>
+<input type="file" id="importFile" accept=".json" hidden onchange="importData(event)">
+</div>
+</div>
+</section>
+
+<div id="playerModal" style="display:none;position:fixed;inset:0;background:#000c;z-index:100;overflow:auto;padding:20px">
+<div class="panel" style="max-width:650px;margin:30px auto;position:relative">
+<button class="secondary-btn" style="float:right" onclick="closeModal()">CLOSE ✕</button>
+<div id="playerDetails"></div>
+</div>
+  </div><script>
+const STORAGE_KEY="nishanDlsStoreV2";
+
+const STAT_NAMES=["SPE","ACC","STA","STR","CON","PAS","SHO","TAC","GKH","GKR"];
+
+const DEFAULT_PLAYERS=[
+{
+id:1,name:"Example Striker",rating:85,position:"FWD",
+club:"Example Club",nation:"Example Nation",
+face:"",card:"",collection:"Dream Stars",
+stats:{SPE:90,ACC:88,STA:82,STR:80,CON:85,PAS:78,SHO:89,TAC:35,GKH:0,GKR:0}
+},
+{
+id:2,name:"Example Midfielder",rating:83,position:"MID",
+club:"Example Club",nation:"Example Nation",
+face:"",card:"",collection:"Classic Players",
+stats:{SPE:80,ACC:82,STA:88,STR:76,CON:84,PAS:89,SHO:78,TAC:75,GKH:0,GKR:0}
+},
+{
+id:3,name:"Example Defender",rating:82,position:"DEF",
+club:"Example Club",nation:"Example Nation",
+face:"",card:"",collection:"Team of 26",
+stats:{SPE:78,ACC:75,STA:84,STR:88,CON:82,PAS:76,SHO:45,TAC:89,GKH:0,GKR:0}
+},
+{
+id:4,name:"Example Goalkeeper",rating:84,position:"GK",
+club:"Example Club",nation:"Example Nation",
+face:"",card:"",collection:"Special Players",
+stats:{SPE:65,ACC:62,STA:0,STR:82,CON:80,PAS:75,SHO:0,TAC:0,GKH:86,GKR:88}
+}
 ];
 
-const TEAMS = [
- "Arsenal","Manchester City","Manchester United","Liverpool",
- "Real Madrid","Barcelona","Bayern Munich",
- "Paris Saint-Germain"
+const DEFAULT_TEAMS=[
+"Arsenal","Manchester City","Manchester United","Liverpool",
+"Real Madrid","Barcelona","Bayern Munich","Paris Saint-Germain"
 ];
 
-const COLLECTIONS = [
- "All-Time Players","Classic Players","Champion Players",
- "Dream Stars","Team of 26","Special Players"
-];
+let players=[];
+let teams=[...DEFAULT_TEAMS];
 
-let players = loadPlayers();
-
-function loadPlayers(){
- try{
-  const saved=localStorage.getItem(STORAGE_KEY);
-  return saved ? JSON.parse(saved) : structuredClone(DEMO_PLAYERS);
- }catch(e){
-  return DEMO_PLAYERS.map(p=>({...p}));
- }
+function loadData(){
+try{
+const saved=localStorage.getItem(STORAGE_KEY);
+if(saved){
+const data=JSON.parse(saved);
+players=Array.isArray(data.players)?data.players:DEFAULT_PLAYERS;
+teams=Array.isArray(data.teams)?data.teams:DEFAULT_TEAMS;
+}else{
+players=DEFAULT_PLAYERS.map(p=>({...p,stats:{...p.stats}}));
+saveData();
+}
+}catch(error){
+players=DEFAULT_PLAYERS.map(p=>({...p,stats:{...p.stats}}));
+teams=[...DEFAULT_TEAMS];
+}
 }
 
-function saveDatabase(){
- localStorage.setItem(STORAGE_KEY,JSON.stringify(players));
- renderAll();
+function saveData(){
+localStorage.setItem(STORAGE_KEY,JSON.stringify({players,teams}));
 }
 
-function showPage(page){
- document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
- document.getElementById(page).classList.add("active");
- renderAll();
- window.scrollTo({top:0,behavior:"smooth"});
+function escapeHTML(value){
+return String(value??"").replace(/[&<>"']/g,char=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[char]));
 }
 
-function safe(value){
- return String(value??"").replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
+function uniqueValues(key){
+return [...new Set(players.map(p=>p[key]).filter(Boolean))].sort();
 }
 
-function playerCard(p,admin=false){
- const image=p.face
-  ? `<img src="${safe(p.face)}" alt="${safe(p.name)}" onerror="this.style.display='none'">`
-  : `<div style="font-size:45px">⚽</div>`;
+function playerImage(player){
+return player.face||player.card||"";
+}
 
- return `
- <article class="card">
-  <div class="card-image">${image}</div>
-  <div class="card-body">
-   <h3>${safe(p.name)}</h3>
-   <span class="rating">${safe(p.rating)} OVR</span>
-   <p>${safe(p.position)} • ${safe(p.club)}</p>
-   <p>${safe(p.nation)} • ${safe(p.year)}</p>
-   <div class="card-actions">
-    <button class="btn" onclick="openPlayer(${p.id})">View</button>
-    ${admin?`
-     <button class="btn" onclick="editPlayer(${p.id})">Edit</button>
-     <button class="btn" onclick="deletePlayer(${p.id})">Delete</button>
-    `:""}
-   </div>
-  </div>
- </article>`;
+function statValue(player,key){
+return Number(player.stats?.[key]||0);
+}<script>
+function playerCard(player){
+const image=playerImage(player);
+return `
+<div class="panel" style="text-align:center">
+${image?`<img src="${escapeHTML(image)}" alt="${escapeHTML(player.name)}" style="width:100%;max-width:150px;height:150px;object-fit:contain" onerror="this.style.display='none'">`:
+`<div style="height:120px;display:grid;place-items:center;color:var(--cyan);font-size:35px">⚽</div>`}
+<h3 style="margin:10px 0">${escapeHTML(player.name)}</h3>
+<p style="color:var(--cyan);font-weight:bold">${escapeHTML(player.rating)} OVR</p>
+<p style="color:var(--muted);font-size:13px;margin:7px 0">${escapeHTML(player.position)} · ${escapeHTML(player.club||"Unknown Club")}</p>
+<button class="primary-btn" onclick="openPlayer(${Number(player.id)})">VIEW PROFILE</button>
+</div>`;
 }
 
 function renderPlayers(){
- const search=(document.getElementById("searchPlayer")?.value||"").toLowerCase();
- const position=document.getElementById("filterPosition")?.value||"";
- const collection=document.getElementById("filterCollection")?.value||"";
+const search=(document.getElementById("playerSearch")?.value||"").toLowerCase();
+const position=document.getElementById("positionFilter")?.value||"";
+const rating=Number(document.getElementById("ratingFilter")?.value||0);
 
- const filtered=players.filter(p=>
-  p.name.toLowerCase().includes(search) &&
-  (!position||p.position===position) &&
-  (!collection||p.collection===collection)
- );
+const filtered=players.filter(p=>
+p.name.toLowerCase().includes(search)&&
+(!position||p.position===position)&&
+(!rating||Number(p.rating)>=rating)
+);
 
- document.getElementById("playerCount").textContent=filtered.length+" players";
- document.getElementById("playersGrid").innerHTML=
-  filtered.map(p=>playerCard(p)).join("")||
-  '<div class="empty">No players found.</div>';
+document.getElementById("playersGrid").innerHTML=
+filtered.length?filtered.map(playerCard).join(""):"<p>No players found.</p>";
+}
+
+function renderFeatured(){
+const target=document.getElementById("featuredPlayers");
+const featured=[...players].sort((a,b)=>b.rating-a.rating).slice(0,4);
+target.innerHTML=featured.map(playerCard).join("")||"<p>No players added yet.</p>";
 }
 
 function renderTeams(){
- document.getElementById("teamsGrid").innerHTML=TEAMS.map(team=>{
-  const count=players.filter(p=>p.club===team).length;
-  return `
-   <div class="card">
-    <div class="card-body">
-     <div style="font-size:35px">⚽</div>
-     <h3>${safe(team)}</h3>
-     <p>${count} players in database</p>
-     <button class="btn" onclick="showTeam('${safe(team)}')">View Squad</button>
-    </div>
-   </div>`;
- }).join("");
+const target=document.getElementById("teamsGrid");
+target.innerHTML=teams.map(team=>{
+const count=players.filter(p=>p.club===team).length;
+return `<div class="panel">
+<h3>${escapeHTML(team)}</h3>
+<p style="color:var(--muted);margin:10px 0">${count} players</p>
+<button class="secondary-btn" onclick="filterTeam('${escapeHTML(team).replace(/'/g,"\\'")}')">VIEW PLAYERS</button>
+</div>`;
+}).join("");
 }
 
-function showTeam(team){
- showPage("players");
- document.getElementById("searchPlayer").value="";
- document.getElementById("filterPosition").value="";
- document.getElementById("filterCollection").value="";
- document.getElementById("playersGrid").innerHTML=
-  players.filter(p=>p.club===team).map(p=>playerCard(p)).join("")||
-  '<div class="empty">No players added for this team yet.</div>';
- document.getElementById("playerCount").textContent=team;
+function filterTeam(team){
+showPage("players");
+document.getElementById("playerSearch").value="";
+document.getElementById("positionFilter").value="";
+document.getElementById("ratingFilter").value="";
+document.getElementById("playersGrid").innerHTML=
+players.filter(p=>p.club===team).map(playerCard).join("")||"<p>No players found in this team.</p>";
+}
+
+function renderNations(){
+const target=document.getElementById("nationsGrid");
+target.innerHTML=uniqueValues("nation").map(nation=>{
+const count=players.filter(p=>p.nation===nation).length;
+return `<div class="panel"><h3>${escapeHTML(nation)}</h3><p style="color:var(--muted);margin-top:8px">${count} players</p></div>`;
+}).join("")||"<p>No nations available.</p>";
 }
 
 function renderCollections(){
- document.getElementById("collectionsGrid").innerHTML=COLLECTIONS.map(c=>{
-  const count=players.filter(p=>p.collection===c).length;
-  return `
-   <div class="card">
-    <div class="card-body">
-     <div style="font-size:35px">🏆</div>
-     <h3>${safe(c)}</h3>
-     <p>${count} players</p>
-     <button class="btn" onclick="showCollection('${safe(c)}')">Explore</button>
-    </div>
-   </div>`;
- }).join("");
+const target=document.getElementById("collectionsGrid");
+const names=["All-Time Players","Classic Players","Champion Players","Dream Stars","Team of 26","Special Players"];
+target.innerHTML=names.map(name=>{
+const count=name==="All-Time Players"?players.length:players.filter(p=>p.collection===name).length;
+return `<div class="panel"><h3>${escapeHTML(name)}</h3><p style="color:var(--muted);margin:10px 0">${count} players</p>
+<button class="secondary-btn" onclick="showCollection('${name}')">EXPLORE</button></div>`;
+}).join("");
 }
 
-function showCollection(collection){
- showPage("players");
- document.getElementById("filterCollection").value=collection;
- renderPlayers();
+function showCollection(name){
+showPage("players");
+const list=name==="All-Time Players"?players:players.filter(p=>p.collection===name);
+document.getElementById("playersGrid").innerHTML=list.map(playerCard).join("")||"<p>No players in this collection yet.</p>";
 }
 
+function renderHome(){
+document.getElementById("homePlayers").textContent=players.length;
+document.getElementById("homeTeams").textContent=teams.length;
+document.getElementById("homeNations").textContent=uniqueValues("nation").length;
+document.getElementById("homeCollections").textContent=6;
+renderFeatured();
+}
+</script>
+  </script><script>
 function openPlayer(id){
- const p=players.find(x=>x.id===id);
- if(!p)return;
+const p=players.find(x=>Number(x.id)===Number(id));
+if(!p)return;
 
- const goalkeeper=p.position==="GK";
- const stats=goalkeeper
-  ? ["SPE","ACC","STR","CON","PAS","GKH","GKR"]
-  : ["SPE","ACC","STA","STR","CON","PAS","SHO","TAC"];
+const isGK=p.position==="GK";
+const keys=isGK?["SPE","ACC","STR","CON","PAS","GKH","GKR"]:
+["SPE","ACC","STA","STR","CON","PAS","SHO","TAC"];
 
- document.getElementById("modalBody").innerHTML=`
-  <h2>${safe(p.name)}</h2>
-  <p class="muted">${safe(p.club)} • ${safe(p.nation)}</p>
-  <div style="display:flex;gap:15px;flex-wrap:wrap">
-   <div style="flex:1;min-width:130px">
-    ${p.face?`<img src="${safe(p.face)}" style="width:100%;max-height:190px;object-fit:contain">`:"⚽"}
-   </div>
-   <div style="flex:1;min-width:130px">
-    <h1 style="font-size:50px;color:var(--cyan)">${safe(p.rating)}</h1>
-    <p>OVERALL RATING</p>
-    <h3>${safe(p.position)}</h3>
-    <p>${safe(p.year)}</p>
-   </div>
-  </div>
-  ${p.card?`<img src="${safe(p.card)}" style="width:100%;max-height:300px;object-fit:contain">`:""}
-  <h3>Player Stats</h3>
-  <div class="stat-grid">
-   ${stats.map(s=>`
-    <div class="stat"><b>${Number(p[s]||0)}</b><small>${s}</small></div>
-   `).join("")}
-  </div>
-  <p class="muted">Collection: ${safe(p.collection)}</p>
- `;
- document.getElementById("playerModal").classList.add("show");
+const image=p.face||p.card;
+document.getElementById("playerDetails").innerHTML=`
+<h2 style="margin:15px 0">${escapeHTML(p.name)}</h2>
+${image?`<img src="${escapeHTML(image)}" style="width:100%;max-width:200px;height:180px;object-fit:contain" onerror="this.style.display='none'">`:""}
+<h2 style="color:var(--cyan);margin:10px 0">${escapeHTML(p.rating)} OVR</h2>
+<p>${escapeHTML(p.position)} · ${escapeHTML(p.club||"Unknown Club")} · ${escapeHTML(p.nation||"Unknown Nation")}</p>
+<p style="color:var(--muted);margin:8px 0">Collection: ${escapeHTML(p.collection||"Unassigned")}</p>
+<div class="grid" style="margin-top:20px">
+${keys.map(k=>`<div class="panel"><b>${k}</b><h2 style="color:var(--cyan)">${statValue(p,k)}</h2></div>`).join("")}
+</div>`;
+document.getElementById("playerModal").style.display="block";
 }
 
 function closeModal(){
- document.getElementById("playerModal").classList.remove("show");
+document.getElementById("playerModal").style.display="none";
 }
 
-function renderAdmin(){
- document.getElementById("adminGrid").innerHTML=
-  players.map(p=>playerCard(p,true)).join("")||
-  '<div class="empty">No players added.</div>';
-}
-
-function savePlayer(event){
- event.preventDefault();
-
- const id=Number(document.getElementById("editId").value);
- const get=n=>document.getElementById(n).value;
- const number=n=>Number(get(n)||0);
-
- const p={
-  id:id||Date.now(),
-  name:get("pName").trim(),
-  rating:number("pRating"),
-  position:get("pPosition").trim().toUpperCase(),
-  club:get("pClub").trim(),
-  nation:get("pNation").trim(),
-  year:get("pYear").trim(),
-  SPE:number("pSPE"),ACC:number("pACC"),
-  STA:number("pSTA"),STR:number("pSTR"),
-  CON:number("pCON"),PAS:number("pPAS"),
-  SHO:number("pSHO"),TAC:number("pTAC"),
-  GKH:number("pGKH"),GKR:number("pGKR"),
-  collection:get("pCollection"),
-  face:get("pFace").trim(),card:get("pCard").trim()
- };
-
- if(id){
-  players=players.map(x=>x.id===id?p:x);
- }else{
-  players.push(p);
- }
-
- saveDatabase();
- resetForm();
- alert("Player saved successfully!");
-}
-
-function editPlayer(id){
- const p=players.find(x=>x.id===id);
- if(!p)return;
-
- showPage("admin");
- const values={
-  editId:p.id,pName:p.name,pRating:p.rating,pPosition:p.position,
-  pClub:p.club,pNation:p.nation,pYear:p.year,
-  pSPE:p.SPE,pACC:p.ACC,pSTA:p.STA,pSTR:p.STR,
-  pCON:p.CON,pPAS:p.PAS,pSHO:p.SHO,pTAC:p.TAC,
-  pGKH:p.GKH,pGKR:p.GKR,pCollection:p.collection,
-  pFace:p.face,pCard:p.card
- };
-
- Object.entries(values).forEach(([key,value])=>{
-  document.getElementById(key).value=value??"";
- });
-
- window.scrollTo({top:0,behavior:"smooth"});
-}
-
-function deletePlayer(id){
- if(!confirm("Delete this player?"))return;
- players=players.filter(p=>p.id!==id);
- saveDatabase();
-}
-
-function resetForm(){
- document.getElementById("playerForm").reset();
- document.getElementById("editId").value="";
-}
-
-function updateCompareOptions(){
- const options=players.map(p=>
-  `<option value="${p.id}">${safe(p.name)} (${safe(p.rating)})</option>`
- ).join("");
-
- document.getElementById("compareOne").innerHTML=options;
- document.getElementById("compareTwo").innerHTML=options;
+function fillCompare(){
+const options=players.map(p=>`<option value="${p.id}">${escapeHTML(p.name)} (${p.rating})</option>`).join("");
+document.getElementById("compareOne").innerHTML=options;
+document.getElementById("compareTwo").innerHTML=options;
 }
 
 function comparePlayers(){
- const a=players.find(p=>p.id===Number(document.getElementById("compareOne").value));
- const b=players.find(p=>p.id===Number(document.getElementById("compareTwo").value));
- if(!a||!b)return;
+const a=players.find(p=>Number(p.id)===Number(document.getElementById("compareOne").value));
+const b=players.find(p=>Number(p.id)===Number(document.getElementById("compareTwo").value));
+if(!a||!b){alert("Add at least two players first.");return;}
 
- const stats=["SPE","ACC","STA","STR","CON","PAS","SHO","TA
+const keys=a.position==="GK"||b.position==="GK"?
+["SPE","ACC","STR","CON","PAS","GKH","GKR"]:
+["SPE","ACC","STA","STR","CON","PAS","SHO","TAC"];
+
+document.getElementById("compareResult").innerHTML=`
+<h3>${escapeHTML(a.name)} vs ${escapeHTML(b.name)}</h3>
+<div class="panel" style="margin-top:12px">
+<table style="width:100%;border-collapse:collapse;text-align:center">
+<tr><th>STAT</th><th>${escapeHTML(a.name)}</th><th>${escapeHTML(b.name)}</th></tr>
+${["rating",...keys].map(k=>{
+const av=k==="rating"?a.rating:statValue(a,k);
+const bv=k==="rating"?b.rating:statValue(b,k);
+return `<tr><td style="padding:10px;border-bottom:1px solid var(--line)">${k.toUpperCase()}</td><td>${av}</td><td>${bv}</td></tr>`;
+}).join("")}
+</table></div>`;
+}
+
+function buildStatInputs(){
+document.getElementById("statsInputs").innerHTML=STAT_NAMES.map(k=>
+`<div class="stat-field" data-stat="${k}">
+<label>${k}</label><input type="number" id="stat_${k}" min="0" max="99" value="0">
+</div>`).join("");
+}
+
+function updateStatFields(){
+const isGK=document.getElementById("pPosition").value==="GK";
+document.querySelectorAll(".stat-field").forEach(el=>{
+const key=el.dataset.stat;
+const show=isGK?
+["SPE","ACC","STR","CON","PAS","GKH","GKR"].includes(key):
+["SPE","ACC","STA","STR","CON","PAS","SHO","TAC"].includes(key);
+el.style.display=show?"block":"none";
+});
+}
+
+function resetForm(){
+document.getElementById("playerForm").reset();
+document.getElementById("editId").value="";
+document.getElementById("formHeading").textContent="Add New Player";
+STAT_NAMES.forEach(k=>document.getElementById("stat_"+k).value=0);
+updateStatFields();
+}
+
+function savePlayer(event){
+event.preventDefault();
+
+const id=document.getElementById("editId").value;
+const position=document.getElementById("pPosition").value;
+const stats={};
+
+STAT_NAMES.forEach(k=>{
+stats[k]=Number(document.getElementById("stat_"+k).value||0);
+});
+
+const player={
+id:id?Number(id):Date.now(),
+name:document.getElementById("pName").value.trim(),
+rating:Number(document.getElementById("pRating").value),
+position,
+club:document.getElementById("pClub").value.trim(),
+nation:document.getElementById("pNation").value.trim(),
+card:document.getElementById("pCard").value.trim(),
+face:document.getElementById("pFace").value.trim(),
+collection:document.getElementById("pCollection").value.trim(),
+stats
+};
+
+if(id){
+players=players.map(p=>Number(p.id)===Number(id)?player:p);
+}else{
+players.push(player);
+}
+
+saveData();
+resetForm();
+renderAll();
+alert("Player saved successfully!");
+}
+
+function editPlayer(id){
+const p=players.find(x=>Number(x.id)===Number(id));
+if(!p)return;
+
+showPage("admin");
+document.getElementById("editId").value=p.id;
+document.getElementById("pName").value=p.name;
+document.getElementById("pRating").value=p.rating;
+document.getElementById("pPosition").value=p.position;
+document.getElementById("pClub").value=p.club||"";
+document.getElementById("pNation").value=p.nation||"";
+document.getElementById("pCard").value=p.card||"";
+document.getElementById("pFace").value=p.face||"";
+document.getElementById("pCollection").value=p.collection||"";
+STAT_NAMES.forEach(k=>document.getElementById("stat_"+k).value=statValue(p,k));
+document.getElementById("formHeading").textContent="Edit Player";
+updateStatFields();
+window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function deletePlayer(id){
+if(!confirm("Delete this player?"))return;
+players=players.filter(p=>Number(p.id)!==Number(id));
+saveData();
+renderAll();
+}
+
+function renderAdmin(){
+document.getElementById("adminPlayers").innerHTML=players.map(p=>`
+<div class="panel" style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap">
+<div><b>${escapeHTML(p.name)}</b><p style="color:var(--muted)">${p.rating} OVR · ${escapeHTML(p.position)}</p></div>
+<div style="display:flex;gap:8px">
+<button class="secondary-btn" onclick="editPlayer(${p.id})">EDIT</button>
+<button class="secondary-btn" onclick="deletePlayer(${p.id})">DELETE</button>
+</div></div>`).join("")||"<p>No players yet.</p>";
+}
+
+function exportData(){
+const blob=new Blob([JSON.stringify({players,teams},null,2)],{type:"application/json"});
+const url=URL.createObjectURL(blob);
+const a=document.createElement("a");
+a.href=url;a.download="nishan-dls-backup.json";a.click();
+URL.revokeObjectURL(url);
+}
+
+function importData(event){
+const file=event.target.files[0];
+if(!file)return;
+const reader=new FileReader();
+reader.onload=()=>{
+try{
+const data=JSON.parse(reader.result);
+if(!Array.isArray(data.players))throw new Error("Invalid backup");
+players=data.players;
+teams=Array.isArray(data.teams)?data.teams:DEFAULT_TEAMS;
+saveData();renderAll();alert("Backup imported!");
+}catch(error){alert("Invalid backup file.");}
+};
+reader.readAsText(file);
+event.target.value="";
+}
+  </script><script>
+function toggleMenu(){
+document.getElementById("mainNav").classList.toggle("open");
+}
+
+function showPage(page){
+document.querySelectorAll(".page").forEach(el=>el.classList.remove("active"));
+document.querySelectorAll(".nav-btn").forEach(el=>el.classList.remove("active"));
+
+const target=document.getElementById(page);
+if(target)target.classList.add("active");
+
+const buttons=[...document.querySelectorAll(".nav-btn")];
+const index=["home","players","teams","nations","collections","compare","admin"].indexOf(page);
+if(index>=0&&buttons[index])buttons[index].classList.add("active");
+
+document.getElementById("mainNav").classList.remove("open");
+
+if(page==="players")renderPlayers();
+if(page==="teams")renderTeams();
+if(page==="nations")renderNations();
+if(page==="collections")renderCollections();
+if(page==="compare")fillCompare();
+if(page==="admin")renderAdmin();
+}
+
+function renderAll(){
+renderHome();
+renderPlayers();
+renderTeams();
+renderNations();
+renderCollections();
+renderAdmin();
+fillCompare();
+}
+
+document.getElementById("pPosition").addEventListener("change",updateStatFields);
+
+loadData();
+buildStatInputs();
+updateStatFields();
+renderAll();
+</script>
+
+</main>
+
+<footer>
+<div class="container">
+<strong>NISHAN DLS STORE</strong>
+<p style="margin-top:8px">DLS Players · Ratings · Teams · Collections</p>
+<a href="https://youtube.com/@nishantdlsofficial-n2" target="_blank" style="color:var(--cyan);display:inline-block;margin-top:10px">VISIT OUR YOUTUBE CHANNEL</a>
+</div>
+</footer>
+
+</body>
+</html>
